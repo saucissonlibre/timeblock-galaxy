@@ -1,0 +1,21 @@
+[package]
+name = "tmb-datafusion"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+tmb-core.workspace = true
+datafusion.workspace = true
+arrow.workspace = true
+object_store.workspace = true
+async-trait.workspace = true
+futures.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true
+object_store = { workspace = true, features = ["aws"] }
+# Task 07: compression-ratio comparison against Parquet List<UInt64> storage.
+parquet = { workspace = true, features = ["arrow", "zstd"] }

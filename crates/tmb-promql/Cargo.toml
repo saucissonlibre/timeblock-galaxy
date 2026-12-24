@@ -1,0 +1,19 @@
+[package]
+name = "tmb-promql"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+tmb-core.workspace = true
+tmb-datafusion.workspace = true
+datafusion.workspace = true
+arrow.workspace = true
+promql-parser = "0.11"
+thiserror.workspace = true
+tokio.workspace = true
+futures.workspace = true
+
+[dev-dependencies]
+object_store.workspace = true
