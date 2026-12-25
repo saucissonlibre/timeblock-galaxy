@@ -1,17 +1,20 @@
-# TimeBlock — OTel Metrics Block
+# TimeBlock Galaxy — OTel Metrics Server & Tools
 
 S3-native single-file immutable block format for OpenTelemetry metrics, with Arrow `RecordBatch`
 streaming, a DataFusion adapter, a PromQL engine, and a Prometheus/OTLP-compatible server.
+
+Built on the [`tmb-core`](https://github.com/saucissonlibre/timeblock) crate for the `.tmb` block format.
 
 ## Workspace
 
 | Crate | What it is |
 |---|---|
-| `crates/tmb-core` | `.tmb` v4 format, codecs (`GorillaDoD` timestamps, `GorillaXor` values, histogram/exp-histogram chunk codecs), index blocks, S3 reader/writer, `CountingObjectStore`. No DataFusion/Parquet dependency. |
+| `tmb-core` (external) | `.tmb` v4 format, codecs, index blocks, S3 reader/writer. Pulled from [saucissonlibre/timeblock](https://github.com/saucissonlibre/timeblock). |
 | `crates/tmb-datafusion` | Thin `TmbTableProvider` + `TmbExec` over `tmb-core`, with filter/projection/time/limit pushdown and `histogram_quantile` / `exp_histogram_quantile` SQL UDFs. |
 | `crates/tmb-promql` | Minimal PromQL engine over `.tmb` blocks (selectors, offsets, range functions, aggregations, binary ops) including `histogram_quantile`, `histogram_sum`, `histogram_count` over stored and range-derived histograms. |
 | `crates/tmb-server` | S3 `wal3`-style WAL (CRC32C fragments + CAS manifest), zero-gap hot/flushing/block flusher, L0→L1→L2 compactor, Prometheus Remote Write 1.0/2.0 + Remote Read 1.0, PromQL HTTP API, and OTLP HTTP `POST /v1/metrics`. |
 | `crates/tmb-bench` | Synthetic OTel generator, Parquet/Vortex baselines, and local S3 benchmark CLI. |
+| `collectors/` | Metrics collectors (e.g. OpenWeatherMap → Remote Write). |
 
 ## `.tmb` v4 format
 

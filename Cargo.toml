@@ -1,7 +1,6 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/tmb-core",
     "crates/tmb-datafusion",
     "crates/tmb-bench",
     "crates/tmb-server",
@@ -35,6 +34,6 @@ sha2 = "0.10"
 hmac = "0.12"
 xxhash-rust = { version = "0.8", features = ["xxh3"] }
 zstd = "0.14"
-tmb-core = { path = "crates/tmb-core" }
+tmb-core = { git = "https://github.com/saucissonlibre/timeblock" }
 tmb-datafusion = { path = "crates/tmb-datafusion" }
 tmb-promql = { path = "crates/tmb-promql" }
